@@ -169,7 +169,7 @@ Filter and page changes never trigger a network request after the initial load.
 
 ### Performance
 - **Virtualised grid** — `react-window` `FixedSizeGrid` to mount only visible cards; essential at scale.
-- **Category dataset cache** — `Map`-keyed in-memory cache so revisiting a category is instant with no re-fetch.
+- **TanStack Query** — replace manual fetch/loading/error state in all hooks with `useQuery`. Gives automatic caching (`staleTime` per endpoint), deduplication of concurrent requests, background refetching, and built-in `AbortController` support — revisiting a category is instant with zero extra code.
 - **Code splitting** — `React.lazy` + `Suspense` on `DetailPage` to keep the initial bundle lean.
 - **Image preloading** — prefetch next-page thumbnails in the background while the user reads the current page.
 
