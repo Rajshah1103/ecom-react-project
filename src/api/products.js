@@ -10,9 +10,9 @@ export const getProducts = async ({ category, limit = 0, skip = 0 } = {}, { sign
     return data;
 };
 
-export const searchProducts = async ({ q, limit = 0 } = {}, { signal } = {}) => {
+export const searchProducts = async ({ q, limit = 0, skip = 0 } = {}, { signal } = {}) => {
     const { data } = await axiosInstance.get(
-        `${ROUTES.PRODUCTS_SEARCH}?q=${encodeURIComponent(q)}&limit=${limit}`,
+        `${ROUTES.PRODUCTS_SEARCH}?q=${encodeURIComponent(q)}&limit=${limit}&skip=${skip}`,
         { signal },
     );
     return data;
